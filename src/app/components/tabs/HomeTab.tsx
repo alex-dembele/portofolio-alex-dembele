@@ -7,7 +7,7 @@ import { MdEmail } from 'react-icons/md';
 // --- Données pour les liens et compétences ---
 const socialLinks = [
     { icon: MdEmail, url: 'mailto:alexandredembele16@gmail.com', name: 'Email' },
-    { icon: FaLinkedin, url: 'https://linkedin.com/in/alexandre-dembele-b80a01225', name: 'LinkedIn' },
+    { icon: FaLinkedin, url: 'https://www.linkedin.com/in/alexandre-dembele-devops/', name: 'LinkedIn' },
     { icon: FaMedium, url: '#', name: 'Medium' },
     { icon: FaTwitter, url: 'https://x.com/al3x_dembele', name: 'Twitter (X)' },
     { icon: FaInstagram, url: 'https://www.instagram.com/xdembouz', name: 'Instagram' },
