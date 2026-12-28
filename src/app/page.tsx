@@ -1,91 +1,107 @@
-"use client";
+import Link from "next/link";
+import { Rise } from "@/components/Rise";
+import { Stars } from "@/components/Stars";
+import { education, experience, formatMonth } from "@/data/experience";
+import { projectNotes, projects, repoUrl } from "@/data/projects";
+import { site } from "@/data/site";
+import { domains } from "@/data/skills";
+import { credentials } from "@/data/certifications";
+import { forecast } from "@/sky/weather";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Home as HomeIcon, Briefcase, Code, Award } from "lucide-react";
-
-// Import de tous les composants d'onglets finalisés
-import HomeTab from "./components/tabs/HomeTab";
-import ExperienceTab from "./components/tabs/ExperienceTab";
-import ProjectsTab from "./components/tabs/ProjectsTab";
-import CertificationsTab from "./components/tabs/CertificationsTab";
-import { ThemeToggle } from "./components/ThemeToggle";
-import { LanguageToggle } from "./components/LanguageToggle";
+const about =
+  "I have worked in infrastructure for more than five years. At NEXAH I moved production from EC2 to Kubernetes, made deployments 40% faster and cut the cloud bill by 15%. Today I am a DevOps engineer at LIONGATE, and I build OpenRisk, an open-source risk platform.";
 
 export default function Home() {
-    // Le tableau final des onglets avec tous les composants réels
-    const tabs = [
-        { id: "home", label: "Home", icon: HomeIcon, component: <HomeTab /> },
-        { id: "experience", label: "Experience", icon: Briefcase, component: <ExperienceTab /> },
-        { id: "projects", label: "Projects", icon: Code, component: <ProjectsTab /> },
-        { id: "certifications", label: "Certifications", icon: Award, component: <CertificationsTab /> },
-    ];
+  return (
+    <main>
+      <section className="hero" data-weather="dawn">
+        <h1 data-enter><Rise text="Someone has to build the cloud" /></h1>
+        <div className="hero__foot">
+          <p>
+            I&apos;m Alexandre Dembele, a DevOps and cloud security engineer in Douala, Cameroon. The summit
+            ahead is Mount Cameroon. Scroll down and you will land in my city.
+          </p>
+          <div className="actions">
+            <a className="pill" href={`mailto:${site.email}`}>Email me</a>
+            <a className="pill pill--clear" href="#projects">See the projects</a>
+          </div>
+        </div>
+      </section>
 
-    const [activeTab, setActiveTab] = useState(tabs[0].id);
+      <section className="about" data-weather="inside" data-ink>
+        <div className="about__view">
+          <p data-words>
+            {about.split(" ").map((w, i) => <span key={i}>{w} </span>)}
+          </p>
+        </div>
+      </section>
 
-    // Trouve le composant à afficher en fonction de l'onglet actif
-    const activeContent = tabs.find((tab) => tab.id === activeTab)?.component;
-
-    return (
-        <main className="flex flex-col items-center justify-center min-h-screen p-4 md:p-8">
-            {/* --- Bouton de Thème --- */}
-            <div className="absolute top-5 right-5 z-50 flex items-center gap-4">
-                <ThemeToggle />
+      <div id="projects">
+        {projects.map((p) => (
+          <section key={p.slug} className="project" data-weather={p.slug}>
+            <div className="project__view" data-enter>
+              <h2><Link href={`/projects/${p.slug}`}><Rise text={p.title} /></Link></h2>
+              <p className="project__forecast">{forecast[p.slug]}</p>
+              <div className="project__foot">
+                <p>{p.summary}</p>
+                <Link className="pill" href={`/projects/${p.slug}`} aria-label={`Read about ${p.title}`}>Read the project</Link>
+              </div>
             </div>
+          </section>
+        ))}
+      </div>
 
-            <div className="w-full max-w-5xl mx-auto">
-                {/* --- Section Entête / Profil --- */}
-                <div className="flex flex-col items-center mb-8 text-center">
-                    <h1 className="text-3xl md:text-4xl font-bold text-primary">ALEXANDRE DEMBELE</h1>
-                    <p className="text-base md:text-lg text-secondary mt-1">Systems & Network Engineer | Cloud & DevOps | Cybersecurity</p>
-                </div>
+      <section id="experience" className="block" data-weather="dusk">
+        <h2 className="title" data-enter><Rise text="Where I have worked" /></h2>
+        <ol className="jobs">
+          {experience.map((job) => (
+            <li key={job.company}>
+              <div>
+                <h3>{job.company}</h3>
+                <p>{job.role}</p>
+                <p className="soft">{formatMonth(job.start)} to {job.end ? formatMonth(job.end) : "now"}</p>
+              </div>
+              <div>
+                <p className="jobs__summary">{job.summary}</p>
+                <ul>{job.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+          {education.map((e) => (
+            <li key={e.degree} className="jobs__study">
+              <div><h3>{e.school.match(/\((.+)\)/)?.[1] ?? e.school}</h3><p className="soft">{e.period}</p></div>
+              <p className="jobs__summary">{e.degree}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-                {/* --- Section Navigation par Onglets (Responsive) --- */}
-                <div className="flex justify-center mb-8">
-                    <div className="flex space-x-1 sm:space-x-2 p-2 bg-black/20 rounded-full border border-white/10 backdrop-blur-sm">
-                        {tabs.map((tab) => (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`${activeTab === tab.id ? "" : "hover:text-white/60"} relative rounded-full px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-base font-medium text-white transition focus-visible:outline-2`}
-                                style={{ WebkitTapHighlightColor: "transparent" }}
-                            >
-                                {activeTab === tab.id && (
-                                    <motion.span
-                                        layoutId="bubble"
-                                        className="absolute inset-0 z-10 bg-white/10 border border-white/20"
-                                        style={{ borderRadius: 9999 }}
-                                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                                    />
-                                )}
-                                <span className="relative z-20 flex items-center gap-2">
-                                    <tab.icon size={16}/>
-                                    {/* Le label est masqué sur les très petits écrans pour gagner de la place */}
-                                    <span className="hidden sm:inline">{tab.label}</span>
-                                </span>
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* --- Section Contenu de l'Onglet (Responsive) --- */}
-                <div className="group relative w-full min-h-[400px] p-4 md:p-8 bg-black/30 border border-white/10 rounded-2xl shadow-2xl backdrop-blur-xl">
-                    <div className="absolute -inset-px bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl opacity-0 group-hover:opacity-70 transition duration-500" style={{ filter: 'blur(15px)' }}></div>
-                    <div className="relative">
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeTab}
-                                initial={{ y: 10, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                exit={{ y: -10, opacity: 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                {activeContent}
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-                </div>
+      <section className="block" data-weather="night">
+        <h2 className="title" data-enter><Rise text="What I work with" /></h2>
+        <dl className="tools">
+          {domains.map((d) => (
+            <div key={d.id}>
+              <dt>{d.title}</dt>
+              <dd>{d.tools.join(", ")}</dd>
             </div>
-        </main>
-    );
+          ))}
+        </dl>
+        <h3 className="tools__more">More code on GitHub</h3>
+        <ul className="notes">
+          {projectNotes.map((n) => (
+            <li key={n.repo}>
+              <a href={repoUrl(n.repo)} target="_blank" rel="noreferrer"><b>{n.title}</b><span>{n.short}</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="certifications" className="block block--stars" data-weather="night">
+        <h2 className="title" data-enter><Rise text={`${credentials.length} certificates, one sky`} /></h2>
+        <p className="lead">Each star opens its public verification page. The brightest are exam-based certifications.</p>
+        <Stars />
+      </section>
+    </main>
+  );
 }
+
