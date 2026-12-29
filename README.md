@@ -1,19 +1,18 @@
-# Alexandre Dembele's Portfolio
+# Alexandre Dembele's portfolio
 
-A modern and interactive professional portfolio built with Next.js 14, TypeScript, and Tailwind CSS. This project is optimized for free deployment on Vercel.
+One descent through a real-time sky, from the summit of Mount Cameroon (4,040 m) to Douala at sea level.
 
-## ✨ Features
-- **Modern Design:** Animated sunrise background, glassmorphism effects, and micro-interactions.
-- **Tabbed Interface:** Clear and animated navigation between sections (Home, Experience, Projects, Certifications).
-- **Bento Grid Homepage:** Concise visual presentation of skills and profile.
-- **Experience Timeline:** Professional journey displayed chronologically and elegantly.
-- **Dynamic Projects:** Gallery of projects retrieved from the GitHub API, with custom images.
-- **Certification Grid:** Display of all certifications with the logos of the issuing organizations.
+- **Sky:** raw WebGL2, no 3D library. Ray-marched volumetric clouds, a baked height map for the mountain, sea, city lights, stars, rainbow and lightning (`src/sky`).
+- **Weather:** each section names its weather with `data-weather`; `src/sky/weather.ts` holds the settings and the engine blends between them on scroll. Every project has its own.
+- **Certifications:** a star chart, one constellation per issuer (`src/components/Stars.tsx`).
+- The render resolution adapts to the machine. `prefers-reduced-motion` gets still pictures, and without WebGL2 the page falls back to a gradient.
 
-## 🛠️ Technical Stack
+Text content lives in `src/data`.
 
-- **Framework**: [Next.js](https://nextjs.org/) 16 (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
+```
+npm run dev
+npm run lint
+npm run build && npm start
+```
+
+Next.js 16, TypeScript, plain CSS. Typeface: Ysabeau (OFL), self-hosted.
